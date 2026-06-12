@@ -39,6 +39,41 @@ class DelimitarCuencas(QgsProcessingAlgorithm):
     def groupId(self):
         return 'misherramientas'
 
+    def shortDescription(self):
+        return "Automatiza la delimitación de cuencas hidrográficas y cálculo de índices morfométricos."
+
+    def shortHelpString(self):
+        return """
+        <html>
+        <body>
+        <h2>Guía de Usuario: Delimitación de Cuencas</h2>
+        <p>Esta herramienta automatiza el flujo de trabajo hidrológico completo dentro de QGIS. A partir de un Modelo de Elevación Digital (DEM), el algoritmo ejecuta la corrección topográfica (relleno de sumideros), calcula la dirección y acumulación de flujo, y extrae la red de drenaje. Su propósito principal es delimitar cuencas hidrográficas de forma masiva, calculando automáticamente sus índices morfométricos clave y generando gráficos listos para informes del perfil longitudinal de cada cauce principal.</p>
+
+        <h3>Requisitos Previos</h3>
+        <ul>
+            <li><b>Plugin necesario:</b> El motor de procesamiento WhiteboxTools debe estar instalado y correctamente enlazado en la configuración de Proveedores de Procesos de QGIS.</li>
+            <li><b>Proyección de datos:</b> Es estrictamente obligatorio que tanto el DEM como la capa de puntos exutorios se encuentren en un Sistema de Referencia de Coordenadas (SRC) proyectado (métrico, como UTM). Si se ingresan datos en coordenadas geográficas (grados decimales), la herramienta detendrá su ejecución por seguridad topográfica.</li>
+        </ul>
+
+        <h3>Parámetros de entrada</h3>
+        <ul>
+            <li><b>DEM:</b> Capa ráster base que representa la topografía continua del terreno.</li>
+            <li><b>Puntos Exutorios:</b> Capa vectorial de puntos que define las salidas o desembocaduras de las cuencas a delimitar.</li>
+            <li><b>Umbral (Threshold):</b> Define la cantidad de píxeles necesarios para iniciar un cauce. Recomendado: 500 - 1000.</li>
+            <li><b>Snap distance:</b> Radio de búsqueda en metros para reubicar los puntos al cauce más cercano. Recomendado: 100 - 300 metros.</li>
+        </ul>
+
+        <h3>Salidas (Se guardan junto al DEM)</h3>
+        <ul>
+            <li><b>Vector_streams.shp:</b> Red de drenaje extraída.</li>
+            <li><b>Longest_flowpath.shp:</b> Flujo de agua más largo dentro de cada cuenca.</li>
+            <li><b>Watershed_polig.shp:</b> Cuencas delimitadas. Su tabla incluye: Área (km²), Perímetro (km), Longitud del cauce (km), Cotas Máxima/Mínima (m s.n.m.), Índices Kc, Rr y Dd.</li>
+            <li><b>Perfil_Topografico.png:</b> Gráficos individuales del perfil de elevación longitudinal.</li>
+        </ul>
+        </body>
+        </html>
+        """
+
     def createInstance(self):
         return DelimitarCuencas()
 
